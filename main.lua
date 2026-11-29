@@ -25,13 +25,13 @@ opt = {
    noise = 'normal',       -- uniform / normal
 }
 
+-- one-line argument parser. parses enviroment variables to override the defaults
+for k,v in pairs(opt) do opt[k] = tonumber(os.getenv(k)) or os.getenv(k) or opt[k] end
+
 if opt.gpu > 0 then
   require 'cunn'
   require 'cudnn'
 end
-
--- one-line argument parser. parses enviroment variables to override the defaults
-for k,v in pairs(opt) do opt[k] = tonumber(os.getenv(k)) or os.getenv(k) or opt[k] end
 print(opt)
 if opt.display == 0 then opt.display = false end
 
