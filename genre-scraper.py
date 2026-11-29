@@ -13,6 +13,12 @@ from bs4 import BeautifulSoup
 import multiprocessing
 from multiprocessing.dummy import Pool
 
+# WikiArt returns 403 without a browser User-Agent (as of 2026)
+_ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+_opener = urllib.request.build_opener()
+_opener.addheaders = [('User-Agent', _ua)]
+urllib.request.install_opener(_opener)
+
 genre_list = ['portrait', 'landscape', 'genre-painting', 'abstract', 'religious-painting', 
               'cityscape', 'sketch-and-study', 'figurative', 'illustration', 'still-life', 
               'design', 'nude-painting-nu', 'mythological-painting', 'marina', 'animal-painting', 
@@ -49,16 +55,20 @@ num_images = 0
 
 
 def get_painting_list(count, typep, searchword):
-    try:
-        time.sleep(3.0*random.random())  # random sleep to decrease concurrence of requests
-        url = "https://www.wikiart.org/en/paintings-by-%s/%s/%d"%(typep, searchword, count)
-        soup = BeautifulSoup(urllib.request.urlopen(url), "lxml")
-        regex = r'https?://uploads[0-9]+[^/\s]+/\S+\.jpg'
-        url_list = re.findall(regex, str(soup.html()))
-        count += len(url_list)
-        return url_list
-    except Exception as e:
-        print('failed to scrape %s'%url, e)
+    url = "https://www.wikiart.org/en/paintings-by-%s/%s/%d"%(typep, searchword, count)
+    for attempt in range(3):
+        try:
+            time.sleep(3.0*random.random())  # random sleep to decrease concurrence of requests
+            soup = BeautifulSoup(urllib.request.urlopen(url), "lxml")
+            regex = r'https?://uploads[0-9]+[^/\s]+/\S+\.jpg'
+            url_list = re.findall(regex, str(soup.html()))
+            count += len(url_list)
+            return url_list
+        except Exception as e:
+            if attempt == 2:
+                print('failed to scrape %s'%url, e)
+            else:
+                time.sleep(2)
 
 
 def downloader(link, genre, output_dir):
