@@ -13,10 +13,12 @@ opt = {
     gpu = 1,               -- gpu mode. 0 = CPU, 1 = GPU
     display = 1,           -- Display image: 0 = false, 1 = true
     nz = 100,              
+    seed = 0,              -- 0 = new noise on every run; any other value fixes the noise
 }
 for k,v in pairs(opt) do opt[k] = tonumber(os.getenv(k)) or os.getenv(k) or opt[k] end
 print(opt)
 if opt.display == 0 then opt.display = false end
+if opt.seed ~= 0 then torch.manualSeed(opt.seed) end
 
 assert(net ~= '', 'provide a generator model')
 
