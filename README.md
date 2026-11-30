@@ -1,3 +1,11 @@
+> **Fork of [robbiebarrat/art-DCGAN](https://github.com/robbiebarrat/art-DCGAN)** at `43b99ad`, kept so the code still runs in 2026. Changes:
+>
+> - `main.lua` reads `gpu=0` before loading the CUDA modules, so CPU mode works.
+> - `genre-scraper.py` sends a browser User-Agent and retries failed pages.
+> - `generate.lua` takes `seed=N` to fix the noise.
+>
+> The Docker image, data recipe and results are in [tylercope/art-DCGAN-docker](https://github.com/tylercope/art-DCGAN-docker); questions about the fork go to the issues there. Everything below is Robbie Barrat's README. Lines marked **Fork note** are mine.
+
 <p align="right">
 <i>contact: robbiebarrat (at) gmail (dot) com</i>
 </p>
@@ -8,7 +16,7 @@ Modified version of [Soumith Chintala's torch implementation](https://github.com
 # Examples / Pre-trained networks
 Due to the nature of github, and the 100+ MB nature of the pre-trained networks, you'll have to click a link to get the pre-trained models, but it's worth it. Below are some of them and examples of what they can generate. **When using any outputs of the models, credit me. Don't sell the outputs of the pre-trained models, modified or not. If you have any questions email me before doing anything.**
 
-> **Note (as of 2026):** The Google Drive links below for pretrained generators/discriminators return 404 / Page Not Found. Those hosted weights are no longer available at the original URLs. To use this project, train from scraped data (see below) or supply your own checkpoints.
+> **Fork note (checked 2026-11-29):** The Google Drive links below for pretrained generators/discriminators return 404 / Page Not Found. Those hosted weights are no longer available at the original URLs. To use this project, train from scraped data (see below) or supply your own checkpoints.
 
 ### Abstract Landscape GAN
 ![Batch of Abstract Landscapes](https://raw.githubusercontent.com/robbiebarrat/art-DCGAN/master/abstractlandscapes.png)
@@ -58,6 +66,15 @@ See [INSTALL.md](INSTALL.md)
 The usage is identical to Soumith's - with the exception of loading from a checkpoint, and the fact that an artwork scraper is included with this project.
 
 ### Scraping Images from Wikiart
+> **Fork note:** the text below describes the older script in `utils/`. The patched scraper is `genre-scraper.py` in the repository root. It needs `beautifulsoup4` and `lxml`, and takes flags:
+>
+> ```
+> mkdir -p data
+> python3 genre-scraper.py --genre landscape --output_dir data
+> ```
+>
+> Images are saved to `data/landscape/`; train with `DATA_ROOT=data`. WikiArt's genre listings now stop at about 3,600 works (a landscape scrape in November 2026 returned 3,585), so a larger corpus needs another source. [art-DCGAN-docker](https://github.com/tylercope/art-DCGAN-docker) uses the Hugging Face copy of WikiArt.
+
 `genre-scraper.py` will allow you to scrape artworks from wikiart based on their genres. The usage is quite simple.
 In `genre-scraper.py` there is a variable called `genre_to_scrape` - simply change that to any of the genre's listed on [this page](https://www.wikiart.org/en/paintings-by-genre/), or to any of the values in the huge list of comments right after `genre_to_scrape` is defined.
 
