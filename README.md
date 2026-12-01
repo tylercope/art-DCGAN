@@ -6,6 +6,17 @@
 >
 > The Docker image, data recipe and results are in [tylercope/art-DCGAN-docker](https://github.com/tylercope/art-DCGAN-docker); questions about the fork go to the issues there. Everything below is Robbie Barrat's README. Lines marked **Fork note** are mine.
 
+> **2026 reproduction.** A landscape network trained with this code in November 2026 on the 13,358 landscapes in [huggan/wikiart](https://huggingface.co/datasets/huggan/wikiart). Each frame shows the same 16 latent points (`seed=1`, not hand-picked) rendered by the generator saved at that epoch. Training ran for 776 epochs and saved every 25, so the last checkpoint is epoch 775. Barrat's 2017 samples are under "Landscape GAN" below.
+>
+> ![The same 16 latent points rendered by the generator at epochs 25 to 775](images/2026/landscape_progress.gif)
+>
+> Trained networks from epoch 775, for non-commercial research use:
+>
+> - [Generator](https://github.com/tylercope/art-DCGAN/releases/download/landscape-775/landscape_775_net_G.t7) [(CPU)](https://github.com/tylercope/art-DCGAN/releases/download/landscape-775/landscape_775_net_G_cpu.t7)
+> - [Discriminator](https://github.com/tylercope/art-DCGAN/releases/download/landscape-775/landscape_775_net_D.t7) [(CPU)](https://github.com/tylercope/art-DCGAN/releases/download/landscape-775/landscape_775_net_D_cpu.t7)
+>
+> To check a download, `display=0 batchSize=36 seed=1 net=landscape_775_net_G.t7 th generate.lua` reproduces [this grid](https://github.com/tylercope/art-DCGAN-docker/blob/main/results/landscape-775/grid_775.png). The run record, training log and checksums are in [art-DCGAN-docker/results/landscape-775](https://github.com/tylercope/art-DCGAN-docker/tree/main/results/landscape-775).
+
 <p align="right">
 <i>contact: robbiebarrat (at) gmail (dot) com</i>
 </p>
@@ -16,7 +27,7 @@ Modified version of [Soumith Chintala's torch implementation](https://github.com
 # Examples / Pre-trained networks
 Due to the nature of github, and the 100+ MB nature of the pre-trained networks, you'll have to click a link to get the pre-trained models, but it's worth it. Below are some of them and examples of what they can generate. **When using any outputs of the models, credit me. Don't sell the outputs of the pre-trained models, modified or not. If you have any questions email me before doing anything.**
 
-> **Fork note (checked 2026-11-29):** The Google Drive links below for pretrained generators/discriminators return 404 / Page Not Found. Those hosted weights are no longer available at the original URLs. To use this project, train from scraped data (see below) or supply your own checkpoints.
+> **Fork note (checked 2026-11-29):** The Google Drive links below for pretrained generators/discriminators return 404 / Page Not Found. Those hosted weights are no longer available at the original URLs. To use this project, train from scraped data (see below) or supply your own checkpoints. A landscape network trained in 2026 is linked at the top of this page.
 
 ### Abstract Landscape GAN
 ![Batch of Abstract Landscapes](https://raw.githubusercontent.com/robbiebarrat/art-DCGAN/master/abstractlandscapes.png)
