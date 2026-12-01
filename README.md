@@ -16,6 +16,8 @@
 > - [Discriminator](https://github.com/tylercope/art-DCGAN/releases/download/landscape-775/landscape_775_net_D.t7) [(CPU)](https://github.com/tylercope/art-DCGAN/releases/download/landscape-775/landscape_775_net_D_cpu.t7)
 >
 > To check a download, `display=0 batchSize=36 seed=1 net=landscape_775_net_G.t7 th generate.lua` reproduces [this grid](https://github.com/tylercope/art-DCGAN-docker/blob/main/results/landscape-775/grid_775.png). The run record, training log and checksums are in [art-DCGAN-docker/results/landscape-775](https://github.com/tylercope/art-DCGAN-docker/tree/main/results/landscape-775).
+>
+> The abstract-art continuation that Barrat shows under "Resume from checkpoint" is repeated from this network in a fork note there.
 
 <p align="right">
 <i>contact: robbiebarrat (at) gmail (dot) com</i>
@@ -33,6 +35,8 @@ Due to the nature of github, and the 100+ MB nature of the pre-trained networks,
 ![Batch of Abstract Landscapes](https://raw.githubusercontent.com/robbiebarrat/art-DCGAN/master/abstractlandscapes.png)
 #### Download the weights!
 There is no download for abstract landscapes, yet. Scroll to the bottom to find out how to train your own from the regular landscapes network (involves switching the dataset towards the end of training).
+
+> **Fork note:** Generators from a 2026 abstract-art continuation of the landscape network are in the [landscape-775-abstract release](https://github.com/tylercope/art-DCGAN/releases/tag/landscape-775-abstract). See the fork note under "Resume from checkpoint".
 
 ### Landscape GAN
 ![Batch of Landscapes](https://raw.githubusercontent.com/robbiebarrat/art-DCGAN/master/images/landscapenet_waifu2x.png)
@@ -118,6 +122,12 @@ DATA_ROOT=myimages dataset=folder netD=checkpoints/your_discriminator_net.t7 net
 Passing ndf and ngf will have no effect here - as the networks are loaded from the checkpoints. Resuming from the checkpoint and training on different data can have very interesting effects. Below, a GAN trained on generating landscapes is trained on abstract art for half of an epoch.
 
 ![difference](https://raw.githubusercontent.com/robbiebarrat/art-DCGAN/master/images/difference.png)
+
+> **Fork note:** The same experiment from the 2026 landscape network, on the 4,968 abstract paintings in huggan/wikiart. Half an epoch of that set is about 40 updates, and at 40 the change is slight. The flat, saturated look arrives after about 200. The size of the abstract set used above was never published, so the two half epochs are not the same amount of training.
+>
+> ![Epoch 775, then 40 and 400 updates on abstract paintings, same latent points](images/2026/abstract_shift_panels.png)
+>
+> [Animation of all 20 steps](https://github.com/tylercope/art-DCGAN-docker/blob/main/results/abstract-shift/abstract_shift.gif), control run and numbers: [art-DCGAN-docker/results/abstract-shift](https://github.com/tylercope/art-DCGAN-docker/tree/main/results/abstract-shift). Generators: [landscape-775-abstract release](https://github.com/tylercope/art-DCGAN/releases/tag/landscape-775-abstract).
 
 
 #### Generate images with a pre-trained net
