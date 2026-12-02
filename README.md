@@ -123,7 +123,7 @@ Passing ndf and ngf will have no effect here - as the networks are loaded from t
 
 ![difference](https://raw.githubusercontent.com/robbiebarrat/art-DCGAN/master/images/difference.png)
 
-> **Fork note:** The same experiment from the 2026 landscape network, on the 4,968 abstract paintings in huggan/wikiart. Half an epoch of that set is about 40 updates, and at 40 the change is slight. The flat, saturated look arrives after about 200. The size of the abstract set used above was never published, so the two half epochs are not the same amount of training.
+> **Fork note:** The same experiment from the 2026 landscape network, on the 4,968 abstract paintings in huggan/wikiart. Half an epoch of that set is about 40 updates, and at 40 the change is slight. The flat, saturated look arrives after about 200, by which point the network has been shown about 12,800 paintings. Barrat later put the number he showed his own network at about 400 ([interview, April 2018](https://www.artnome.com/news/2018/3/29/ai-art-just-got-awesome)), so the effect took far more here than he describes. In [issue #16](https://github.com/robbiebarrat/art-DCGAN/issues/16) he advises a few epochs on the second set, which is closer to what it took.
 >
 > ![Epoch 775, then 40 and 400 updates on abstract paintings, same latent points](images/2026/abstract_shift_panels.png)
 >
