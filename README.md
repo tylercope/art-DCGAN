@@ -29,7 +29,7 @@ Modified version of [Soumith Chintala's torch implementation](https://github.com
 # Examples / Pre-trained networks
 Due to the nature of github, and the 100+ MB nature of the pre-trained networks, you'll have to click a link to get the pre-trained models, but it's worth it. Below are some of them and examples of what they can generate. **When using any outputs of the models, credit me. Don't sell the outputs of the pre-trained models, modified or not. If you have any questions email me before doing anything.**
 
-> **Fork note (checked 2026-11-29):** The Google Drive links below for pretrained generators/discriminators return 404 / Page Not Found. Those hosted weights are no longer available at the original URLs. To use this project, train from scraped data (see below) or supply your own checkpoints. A landscape network trained in 2026 is linked at the top of this page.
+> **Fork note (checked 2026-12-02, signed in to a Google account):** None of the Google Drive links below gives a download. Each line holds two links. The word "Generator" or "Discriminator" links to the file Barrat posted in August 2017 and opens a Google page that offers to request access from its owner. "(CPU)" links to the CPU version Hans Brouwer added in January 2018 and returns 404 / Page Not Found. To use this project, train from scraped data (see below) or supply your own checkpoints. A landscape network trained in 2026 is linked at the top of this page.
 
 ### Abstract Landscape GAN
 ![Batch of Abstract Landscapes](https://raw.githubusercontent.com/robbiebarrat/art-DCGAN/master/abstractlandscapes.png)
